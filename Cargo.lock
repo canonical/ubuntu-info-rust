@@ -191,10 +191,11 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "iso3166-macros"
-version = "0.4.3"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27ea5153e056614982993b39d8f046948096d40b2a849acbccc759b77d2a6c92"
+checksum = "1cc9428046c4c2f384c857807d298bd0084a777e44a7053002b05005792879de"
 dependencies = [
+ "csv",
  "heck",
  "iso3166-parsers",
  "proc-macro2",
@@ -206,18 +207,18 @@ dependencies = [
 
 [[package]]
 name = "iso3166-parsers"
-version = "0.4.3"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8816b70d6a731ba510e07f08856e9d657028448c9fcbe7d704b644919c7f832"
+checksum = "4de7867ba83502de4dc2d9f7cee49dde578a5fc7127def4ad5bc91ed704c1866"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "iso3166-static"
-version = "0.4.3"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40b17295698cb6018067e58654fc36d4a0b296a53f15a04195eb592cbdfb7b82"
+checksum = "3ede2433aa86cff8a973afe9bd17e7182b81ff656d39aca07d642eac4a0622ed"
 dependencies = [
  "iso3166-macros",
 ]
