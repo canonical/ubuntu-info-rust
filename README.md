@@ -494,9 +494,9 @@ The series data in [`src/series.rs`](src/series.rs) is **generated** from the
 To regenerate it:
 
 ```sh
-curl -o ubuntu.csv \
-  "https://git.launchpad.net/ubuntu/+source/distro-info-data/plain/ubuntu.csv"
-cargo run --package codegen -- ubuntu.csv src/series.rs
+sudo apt-get update
+sudo apt-get install --yes distro-info-data
+cargo run --package codegen -- /usr/share/distro-info/ubuntu.csv src/series.rs
 cargo fmt
 ```
 

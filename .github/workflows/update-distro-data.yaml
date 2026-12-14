@@ -31,22 +31,17 @@ jobs:
       - name: Rust Cache
         uses: Swatinem/rust-cache@v2
 
-      # The upstream distro-info-data repository on git.launchpad.net requires
-      # authentication, but the Ubuntu packaging repository for the
-      # distro-info-data source package serves ubuntu.csv anonymously and is
-      # kept up to date with every upload.
-      - name: Download ubuntu.csv from distro-info-data
+      # Install (or upgrade) the distro-info-data package from the Ubuntu archive
+      # so /usr/share/distro-info/ubuntu.csv reflects the latest published data.
+      - name: Install distro-info-data package
         run: |
-          curl --fail --silent --show-error --location \
-            --connect-timeout 15 --max-time 60 \
-            --retry 3 --retry-delay 10 --retry-all-errors \
-            "https://git.launchpad.net/ubuntu/+source/distro-info-data/plain/ubuntu.csv" \
-            --output /tmp/ubuntu.csv
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends distro-info-data
 
       - name: Regenerate src/series.rs
         id: generate
         run: |
-          summary=$(cargo run --locked --package codegen -- /tmp/ubuntu.csv src/series.rs)
+          summary=$(cargo run --locked --package codegen -- /usr/share/distro-info/ubuntu.csv src/series.rs)
           echo "summary=$summary" >> "$GITHUB_OUTPUT"
           cargo fmt
 
